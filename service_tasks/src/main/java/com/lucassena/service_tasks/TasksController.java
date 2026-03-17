@@ -1,6 +1,5 @@
 package com.lucassena.service_tasks;
 
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,8 +17,8 @@ public class TasksController {
   }
 
   @PostMapping
-  public ResponseEntity<TasksEntity> createTask(@RequestBody TasksEntity taskEntity) {
-    TasksEntity savedTask = this.tasksRepository.save(taskEntity);
-    return ResponseEntity.status(HttpStatus.CREATED).body(savedTask);
+  public ResponseEntity<TasksEntity> createTask(@RequestBody TasksRequest taskRequest) {
+    TasksEntity taskEntity = new TasksEntity(taskRequest);
+    return ResponseEntity.ok(this.tasksRepository.save(taskEntity));
   }
 }

@@ -27,4 +27,12 @@ public class TasksEntity {
   private LocalDateTime dueDate;
 
   private boolean notified;
+
+  public TasksEntity(TasksRequest taskRequest) {
+    this.title = taskRequest.title();
+    this.email = taskRequest.email();
+    this.dueDate = taskRequest.dueDate();
+    this.notified = taskRequest.notified();
+  }
+
 }
