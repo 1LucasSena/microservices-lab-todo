@@ -1,0 +1,14 @@
+# Compilados
+**/target/
+**/mvnw
+**/mvnw.cmd
+**/.mvn/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Sistema
+Thumbs.db
+.DS_Store
